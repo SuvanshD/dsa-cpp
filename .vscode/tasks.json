@@ -1,0 +1,92 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+      {
+          "label": "compile",
+          "type": "shell",
+          "command": "g++",
+          "args": [
+              "-std=c++17",
+              "-o",
+              "${fileBasenameNoExtension}",
+              "${file}"
+          ],
+          "options": {
+              "cwd": "${fileDirname}"
+          },
+          "group": {
+              "kind": "build",
+              "isDefault": false
+          }
+      },
+      {
+          "label": "compile and run",
+          "type": "shell",
+          "command": "g++ -std=c++17 -o \"${fileBasenameNoExtension}\" \"${file}\" && .\\${fileBasenameNoExtension} < input.txt > output.txt",
+          "options": {
+              "cwd": "${fileDirname}"
+          },
+          "group": {
+              "kind": "build",
+              "isDefault": true
+          }
+      },
+      {
+          "label": "save solution",
+          "type": "shell",
+          "command": "python dsa.py save \"${input:qlink}\" --step \"${input:step}\" --tag ${input:tag} --diff ${input:diff} --time ${input:minutes} --pattern \"${input:pattern}\"",
+          "options": {
+              "cwd": "${workspaceFolder}"
+          },
+          "problemMatcher": []
+      },
+      {
+          "label": "push queued",
+          "type": "shell",
+          "command": "python dsa.py push",
+          "options": {
+              "cwd": "${workspaceFolder}"
+          },
+          "problemMatcher": []
+      }
+  ],
+  "inputs": [
+      {
+          "id": "qlink",
+          "type": "promptString",
+          "description": "Question link"
+      },
+      {
+          "id": "step",
+          "type": "promptString",
+          "description": "Step / topic (e.g. arrays, binary-search)",
+          "default": "arrays"
+      },
+      {
+          "id": "minutes",
+          "type": "promptString",
+          "description": "Minutes spent",
+          "default": "20"
+      },
+      {
+          "id": "pattern",
+          "type": "promptString",
+          "description": "Pattern / key idea",
+          "default": ""
+      },
+      {
+          "id": "tag",
+          "type": "pickString",
+          "description": "How much help? I=independent H=hint S=solution",
+          "options": ["I", "H", "S"],
+          "default": "I"
+      },
+      {
+          "id": "diff",
+          "type": "pickString",
+          "description": "Difficulty",
+          "options": ["E", "M", "H"],
+          "default": "M"
+      }
+  ]
+}

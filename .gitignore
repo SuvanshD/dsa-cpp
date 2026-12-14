@@ -1,0 +1,8 @@
+# build artifacts
+*.exe
+*.o
+a.out
+
+# live scratch work stays local
+scratch/*
+!scratch/.gitkeep
