@@ -30,9 +30,9 @@ int main() {
     cin.tie(nullptr);
 
     // Input format (from input.txt):
-    //   first line : n (how many numbers)
-    //   second line: the n numbers
-    //   third line : target
+    //   line 1: n (how many numbers)
+    //   line 2: the n numbers
+    //   line 3: target
     int n;
     cin >> n;
     vector<int> nums(n);

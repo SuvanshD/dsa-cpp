@@ -8,7 +8,7 @@
 - Date: 2026-12-14
 
 ## Pattern
-hash map: store value->index, look up target-nums[i]
+g=hash map
 
 ## Approach (brute -> better -> optimal)
 
