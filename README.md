@@ -44,12 +44,5 @@ to push. To bind a key, add to your `keybindings.json`:
 ## Progress
 
 <!-- STATS:START -->
-**Total solved:** 2  |  **Independent:** 0  **Hint:** 0  **Solution:** 2  |  **Current streak:** 1 day(s)
-
-### arrays
-| # | Problem | Difficulty | Tag | Date | Solution |
-| - | ------- | ---------- | --- | ---- | -------- |
-| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | E | S | 2026-12-14 | [cpp](problems/arrays/two-sum/solution.cpp) |
-| 2 | [Two Sum](https://leetcode.com/problems/two-sum/) | E | S | 2026-12-14 | [cpp](problems/arrays/two-sum/solution.cpp) |
-
+**Total solved:** 0  |  **Independent:** 0  **Hint:** 0  **Solution:** 0  |  **Current streak:** 0 day(s)
 <!-- STATS:END -->
