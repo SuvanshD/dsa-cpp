@@ -50,12 +50,13 @@ to push. To bind a key, add to your `keybindings.json`:
 ## Progress
 
 <!-- STATS:START -->
-**Total solved:** 2  |  **Independent:** 2  **Hint:** 0  **Solution:** 0  |  **Current streak:** 1 day(s)
+**Total solved:** 3  |  **Independent:** 3  **Hint:** 0  **Solution:** 0  |  **Current streak:** 1 day(s)
 
 ### pattern
 | # | Problem | Difficulty | Tag | Date | Solution |
 | - | ------- | ---------- | --- | ---- | -------- |
 | 1 | [Pattern 1](https://takeuforward.org/practice/dsa/pattern-1) | E | I | 2026-12-15 | [cpp](problems/pattern/pattern-1/solution.cpp) |
 | 2 | [Pattern 2](https://takeuforward.org/practice/dsa/pattern-2) | E | I | 2026-12-15 | [cpp](problems/pattern/pattern-2/solution.cpp) |
+| 3 | [Pattern 3](https://takeuforward.org/practice/dsa/pattern-3) | E | I | 2026-12-15 | [cpp](problems/pattern/pattern-3/solution.cpp) |
 
 <!-- STATS:END -->
