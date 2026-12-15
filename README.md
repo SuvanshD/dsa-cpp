@@ -50,7 +50,7 @@ to push. To bind a key, add to your `keybindings.json`:
 ## Progress
 
 <!-- STATS:START -->
-**Total solved:** 11  |  **Independent:** 11  **Hint:** 0  **Solution:** 0  |  **Current streak:** 1 day(s)
+**Total solved:** 12  |  **Independent:** 12  **Hint:** 0  **Solution:** 0  |  **Current streak:** 1 day(s)
 
 ### pattern
 | # | Problem | Difficulty | Tag | Date | Solution |
@@ -66,5 +66,6 @@ to push. To bind a key, add to your `keybindings.json`:
 | 9 | [Pattern 9](https://takeuforward.org/practice/dsa/pattern-9) | E | I | 2026-12-15 | [cpp](problems/pattern/pattern-9/solution.cpp) |
 | 10 | [Pattern 10](https://takeuforward.org/practice/dsa/pattern-10) | E | I | 2026-12-15 | [cpp](problems/pattern/pattern-10/solution.cpp) |
 | 11 | [Pattern 11](https://takeuforward.org/practice/dsa/pattern-11?sidebar=0) | E | I | 2026-12-15 | [cpp](problems/pattern/pattern-11/solution.cpp) |
+| 12 | [Pattern 12](https://takeuforward.org/practice/dsa/pattern-12) | E | I | 2026-12-15 | [cpp](problems/pattern/pattern-12/solution.cpp) |
 
 <!-- STATS:END -->
