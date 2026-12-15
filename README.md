@@ -8,7 +8,8 @@ redirection via the VS Code task), not `freopen`.
 ## Daily flow
 
 Solve in `scratch/demo.cpp` (reads `scratch/input.txt`, writes `scratch/output.txt`
-via the **compile and run** task). When it works, save it:
+via the **compile and run** task). Optionally paste the full problem statement into
+`scratch/problem.md`. When it works, save it:
 
 ```
 dsa save <question-link>
@@ -17,6 +18,11 @@ dsa save <question-link>
 That fills in the problem details (LeetCode links auto-fill title/number/difficulty),
 asks for anything missing, writes `problems/<step>/<nnnn-slug>/`, logs it, updates
 the table below, resets scratch, and commits + pushes.
+
+**No link?** (e.g. a problem from a lecture) just run `dsa save` with no link — it
+titles the entry from `scratch/problem.md`, or asks you (or pass `--title "..."`).
+Anything in `scratch/problem.md` is cleaned up and saved into the solution's
+`notes.md` under a **## Problem** heading.
 
 ### Commands
 

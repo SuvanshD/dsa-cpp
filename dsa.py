@@ -2,8 +2,11 @@
 """dsa.py - one-step save/revise flow for C++ DSA practice (stdlib only).
 
 Commands:
-  dsa save <link> [--step ..] [--tag I|H|S] [--diff E|M|H] [--time N]
-                  [--pattern ".."] [--file path.cpp] [--keep] [--no-push]
+  dsa save [link] [--title ".."] [--step ..] [--tag I|H|S] [--diff E|M|H]
+                  [--time N] [--pattern ".."] [--file path.cpp] [--keep] [--no-push]
+      link is optional (omit it for problems solved while watching a lecture).
+      Paste the full problem statement into scratch/problem.md; on save it is
+      cleaned up and stored in the solution's notes.md.
   dsa push                 push commits queued while offline
   dsa revise "<slug>" --tag I|H|S --time N
   dsa due                  problems due for spaced revision
@@ -22,6 +25,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 SCRATCH = REPO / "scratch"
+STATEMENT = SCRATCH / "problem.md"
 PROBLEMS = REPO / "problems"
 TEMPLATE = REPO / "template" / "main.cpp"
 LOG = REPO / "log" / "dsa_log.csv"
@@ -53,6 +57,36 @@ def ask(prompt, default=""):
 
 def prettify(slug):
     return re.sub(r"[-_]+", " ", slug).strip().title()
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
+
+
+def statement_title(text):
+    """First meaningful line of a pasted statement, used as a title guess."""
+    for line in (text or "").splitlines():
+        t = re.sub(r"^\d+\.\s*", "", line.strip().lstrip("#").strip())
+        if t:
+            return t[:80]
+    return ""
+
+
+def clean_statement(text):
+    """Tidy a pasted problem statement: normalise newlines, trim trailing
+    spaces, and collapse runs of blank lines down to one."""
+    text = (text or "").replace("\r\n", "\n").replace("\r", "\n")
+    out, blank = [], 0
+    for ln in text.split("\n"):
+        ln = ln.rstrip()
+        if ln == "":
+            blank += 1
+            if blank > 1:
+                continue
+        else:
+            blank = 0
+        out.append(ln)
+    return "\n".join(out).strip()
 
 
 def git(args, **kw):
@@ -105,6 +139,8 @@ def lc_graphql(slug):
 def parse_link(link):
     info = {"slug": None, "title": None, "number": None,
             "difficulty": None, "tags": []}
+    if not link:
+        return info
     m = re.search(r"leetcode\.com/problems/([a-z0-9-]+)", link)
     if m:
         info["slug"] = m.group(1)
@@ -182,7 +218,8 @@ def regen_readme():
         lines.append("| - | ------- | ---------- | --- | ---- | -------- |")
         for i, r in enumerate(sorted(by_step[step], key=lambda x: x["date"]), 1):
             sol = f"problems/{step}/{r['slug']}/solution.cpp"
-            lines.append(f"| {i} | [{r['title']}]({r['link']}) | {r['difficulty']} "
+            name = f"[{r['title']}]({r['link']})" if r['link'] else r['title']
+            lines.append(f"| {i} | {name} | {r['difficulty']} "
                          f"| {r['tag']} | {r['date']} | [cpp]({sol}) |")
         lines.append("")
     lines.append(STATS_END)
@@ -243,8 +280,22 @@ def cmd_save(a):
         inp = ip.read_text(encoding="utf-8") if ip.exists() else None
         out = op.read_text(encoding="utf-8") if op.exists() else None
 
-    # 2. link
+    # 2. problem statement (optional paste in scratch/problem.md)
+    statement = ""
+    if STATEMENT.exists():
+        statement = clean_statement(STATEMENT.read_text(encoding="utf-8"))
+
+    # 3. link / title (link is optional, e.g. problems from a lecture)
     info = parse_link(a.link)
+    if not info["slug"]:
+        default_title = a.title or statement_title(statement)
+        title = ask("problem title", default_title)
+        if not title:
+            title = "untitled-" + iso(today())
+        info["title"] = title
+        info["slug"] = slugify(title) or "untitled"
+    elif a.title:
+        info["title"] = a.title
     print(f"  problem: {info['title']}  (slug: {info['slug']})")
 
     # 3. prompts for anything missing
@@ -276,10 +327,13 @@ def cmd_save(a):
         (dest / "output.txt").write_text(out, encoding="utf-8")
 
     # 5. notes.md
+    link_line = a.link if a.link else "(none)"
+    stmt_section = f"## Problem\n{statement}\n\n" if statement else ""
     (dest / "notes.md").write_text(
         f"# {info['title']}\n\n"
-        f"- Link: {a.link}\n- Step: {step}\n- Difficulty: {diff}\n"
+        f"- Link: {link_line}\n- Step: {step}\n- Difficulty: {diff}\n"
         f"- Tag: {tag}\n- Minutes: {minutes}\n- Date: {iso(today())}\n\n"
+        f"{stmt_section}"
         f"## Pattern\n{pattern}\n\n"
         f"## Approach (brute -> better -> optimal)\n\n"
         f"## Complexity\n", encoding="utf-8")
@@ -299,6 +353,7 @@ def cmd_save(a):
         shutil.copy(TEMPLATE, SCRATCH / "demo.cpp")
         (SCRATCH / "input.txt").write_text("", encoding="utf-8")
         (SCRATCH / "output.txt").write_text("", encoding="utf-8")
+        STATEMENT.write_text("", encoding="utf-8")
         print("  scratch reset to template.")
 
     # 9. git
@@ -409,7 +464,8 @@ def build_parser():
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("save", help="save the current scratch solution")
-    s.add_argument("link")
+    s.add_argument("link", nargs="?", default="")
+    s.add_argument("--title")
     s.add_argument("--step")
     s.add_argument("--tag", choices=["I", "H", "S", "i", "h", "s"])
     s.add_argument("--diff", choices=["E", "M", "H", "e", "m", "h"])
