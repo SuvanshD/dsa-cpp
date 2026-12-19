@@ -24,11 +24,17 @@ titles the entry from `scratch/problem.md`, or asks you (or pass `--title "..."`
 Anything in `scratch/problem.md` is cleaned up and saved into the solution's
 `notes.md` under a **## Problem** heading.
 
+**Just watching a lecture / tutorial?** (e.g. learning the C++ STL) paste your
+notes into `scratch/note.md` and run `dsa note` instead. It saves them under
+`notes/<topic>/` and commits + pushes like a solve — but it's logged as a note,
+so it **never counts as a solved problem** (it still keeps your streak alive).
+
 ### Commands
 
 | Command | What it does |
 | ------- | ------------ |
 | `dsa save <link>` | save the current scratch solution (`--file x.cpp` for phone code, `--keep` to keep scratch, `--no-push` to stay local) |
+| `dsa note [link]` | save tutorial/lecture notes from `scratch/note.md` to `notes/<topic>/` (`--title`, `--topic`, `--time`) — not counted as a solve |
 | `dsa push` | push commits queued while offline |
 | `dsa revise "<slug>" --tag I --time N` | log a re-solve and advance its revision date |
 | `dsa due` | problems due for spaced revision (+3 / +10 / +30 days) |
@@ -50,7 +56,7 @@ to push. To bind a key, add to your `keybindings.json`:
 ## Progress
 
 <!-- STATS:START -->
-**Total solved:** 22  |  **Independent:** 22  **Hint:** 0  **Solution:** 0  |  **Current streak:** 1 day(s)
+**Total solved:** 22  |  **Independent:** 22  **Hint:** 0  **Solution:** 0  |  **Notes:** 1  |  **Current streak:** 2 day(s)
 
 ### pattern
 | # | Problem | Difficulty | Tag | Date | Solution |
@@ -77,5 +83,10 @@ to push. To bind a key, add to your `keybindings.json`:
 | 20 | [Pattern 20](https://takeuforward.org/practice/dsa/pattern-20) | E | I | 2026-12-18 | [cpp](problems/pattern/pattern-20/solution.cpp) |
 | 21 | [Pattern 21](https://takeuforward.org/practice/dsa/pattern-21) | E | I | 2026-12-18 | [cpp](problems/pattern/pattern-21/solution.cpp) |
 | 22 | [Pattern 22](https://takeuforward.org/practice/dsa/pattern-22) | E | I | 2026-12-18 | [cpp](problems/pattern/pattern-22/solution.cpp) |
+
+### Tutorial notes
+| Topic | Note | Date | Link |
+| ----- | ---- | ---- | ---- |
+| c-stl | [C++ STL for Beginners](notes/c-stl/c-stl-for-beginners.md) | 2026-12-19 | [source](https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-stl-for-beginners?source=strivers-a2z-dsa-sheet) |
 
 <!-- STATS:END -->
