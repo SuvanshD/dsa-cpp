@@ -7,6 +7,11 @@ Commands:
       link is optional (omit it for problems solved while watching a lecture).
       Paste the full problem statement into scratch/problem.md; on save it is
       cleaned up and stored in the solution's notes.md.
+  dsa note [link] [--title ".."] [--topic ..] [--time N]
+                  [--file path.md] [--keep] [--no-push]
+      Save tutorial / lecture notes (e.g. learning C++ STL). Paste the notes
+      into scratch/note.md. Stored under notes/<topic>/ and committed, but
+      logged as a note so it never counts as a solved problem.
   dsa push                 push commits queued while offline
   dsa revise "<slug>" --tag I|H|S --time N
   dsa due                  problems due for spaced revision
@@ -26,7 +31,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent
 SCRATCH = REPO / "scratch"
 STATEMENT = SCRATCH / "problem.md"
+NOTE_SRC = SCRATCH / "note.md"
 PROBLEMS = REPO / "problems"
+NOTES = REPO / "notes"
 TEMPLATE = REPO / "template" / "main.cpp"
 LOG = REPO / "log" / "dsa_log.csv"
 README = REPO / "README.md"
@@ -196,6 +203,7 @@ def streak(dates):
 def regen_readme():
     rows = read_log()
     solves = [r for r in rows if r["type"] == "solve"]
+    notes = [r for r in rows if r["type"] == "note"]
     total = len(solves)
     split = {t: sum(1 for r in solves if r["tag"] == t) for t in ("I", "H", "S")}
     try:
@@ -207,7 +215,8 @@ def regen_readme():
     lines = [STATS_START,
              f"**Total solved:** {total}  |  "
              f"**Independent:** {split['I']}  **Hint:** {split['H']}  "
-             f"**Solution:** {split['S']}  |  **Current streak:** {cur} day(s)",
+             f"**Solution:** {split['S']}  |  **Notes:** {len(notes)}  |  "
+             f"**Current streak:** {cur} day(s)",
              ""]
     by_step = {}
     for r in solves:
@@ -221,6 +230,24 @@ def regen_readme():
             name = f"[{r['title']}]({r['link']})" if r['link'] else r['title']
             lines.append(f"| {i} | {name} | {r['difficulty']} "
                          f"| {r['tag']} | {r['date']} | [cpp]({sol}) |")
+        lines.append("")
+    if notes:
+        by_topic = {}
+        for r in notes:
+            by_topic.setdefault(r["step"], []).append(r)
+        lines.append("### Tutorial notes")
+        lines.append("| Topic | Note | Date | Link |")
+        lines.append("| ----- | ---- | ---- | ---- |")
+        for topic in sorted(by_topic):
+            for r in sorted(by_topic[topic], key=lambda x: x["date"]):
+                fname = r["slug"]
+                prefix = f"note-{r['step']}-"
+                if fname.startswith(prefix):
+                    fname = fname[len(prefix):]
+                path = f"notes/{r['step']}/{fname}/notes.md"
+                link = f"[source]({r['link']})" if r["link"] else "-"
+                lines.append(f"| {topic} | [{r['title']}]({path}) "
+                             f"| {r['date']} | {link} |")
         lines.append("")
     lines.append(STATS_END)
     block = "\n".join(lines)
@@ -366,6 +393,94 @@ def cmd_save(a):
     print_streak_and_week()
 
 
+def cmd_note(a):
+    # 1. note body (paste into scratch/note.md, or pass --file)
+    if a.file:
+        src = Path(a.file)
+        if not src.exists():
+            sys.exit(f"--file not found: {src}")
+        body = src.read_text(encoding="utf-8")
+    elif NOTE_SRC.exists():
+        body = NOTE_SRC.read_text(encoding="utf-8")
+    else:
+        body = ""
+    body = clean_statement(body)
+
+    # 2. title / topic
+    default_title = a.title or statement_title(body)
+    title = default_title or ask("note title", "")
+    if not title:
+        title = "note-" + iso(today())
+    slug = slugify(title) or "note"
+    topic = a.topic or ask("topic (e.g. cpp-stl, recursion-theory)", "misc")
+    topic = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-") or "misc"
+    minutes = a.time or ask("minutes spent", "0")
+    print(f"  note: {title}  (topic: {topic})")
+
+    # 3. destination -- a folder per note, so the code I wrote while learning
+    #    lives next to the notes (mirrors the problems/ layout).
+    folder = slug
+    dest = NOTES / topic / folder
+    if dest.exists():
+        choice = ask(f"{dest.relative_to(REPO)} exists. "
+                     "(o)verwrite / (2) save as -2", "o").lower()
+        if choice.startswith("2"):
+            folder = slug + "-2"
+            dest = NOTES / topic / folder
+    dest.mkdir(parents=True, exist_ok=True)
+
+    link_line = a.link if a.link else "(none)"
+    header = (f"# {title}\n\n"
+              f"- Topic: {topic}\n- Link: {link_line}\n"
+              f"- Minutes: {minutes}\n- Date: {iso(today())}\n\n")
+    content = body if body else "## Notes\n"
+    if not content.endswith("\n"):
+        content += "\n"
+    (dest / "notes.md").write_text(header + content, encoding="utf-8")
+
+    # 4. the code I wrote while following along (scratch/demo.cpp + its i/o),
+    #    saved only if demo.cpp actually has work in it (not the bare template).
+    saved_code = False
+    tmpl = TEMPLATE.read_text(encoding="utf-8").strip() if TEMPLATE.exists() else ""
+    sc = SCRATCH / "demo.cpp"
+    if sc.exists():
+        code = sc.read_text(encoding="utf-8")
+        if code.strip() and code.strip() != tmpl:
+            (dest / "code.cpp").write_text(code, encoding="utf-8")
+            saved_code = True
+            for name in ("input.txt", "output.txt"):
+                f = SCRATCH / name
+                if f.exists() and f.read_text(encoding="utf-8").strip():
+                    (dest / name).write_text(
+                        f.read_text(encoding="utf-8"), encoding="utf-8")
+
+    # 5. log row (type=note -> never counts as a solve)
+    append_log({"date": iso(today()), "type": "note", "step": topic,
+                "slug": f"note-{topic}-{folder}", "title": title,
+                "difficulty": "", "tag": "", "minutes": minutes,
+                "link": a.link, "next_due": ""})
+
+    # 6. README
+    regen_readme()
+
+    # 7. reset scratch (note + the code I just saved), unless --keep
+    if not a.keep:
+        if not a.file:
+            NOTE_SRC.write_text("", encoding="utf-8")
+        if saved_code:
+            shutil.copy(TEMPLATE, SCRATCH / "demo.cpp")
+            (SCRATCH / "input.txt").write_text("", encoding="utf-8")
+            (SCRATCH / "output.txt").write_text("", encoding="utf-8")
+        print("  scratch reset.")
+
+    # 8. git
+    msg = f"note({topic}): {title} [{minutes}m]"
+    rel = str(dest.relative_to(REPO)).replace("\\", "/")
+    commit_and_push([rel, "log/dsa_log.csv", "README.md"], msg, a.no_push)
+    extra = "  (+ code.cpp)" if saved_code else ""
+    print(f"  saved note: {dest.relative_to(REPO)}{extra}")
+
+
 def cmd_push(a):
     push_now()
 
@@ -442,6 +557,7 @@ def print_streak_and_week():
 def cmd_status(a):
     rows = read_log()
     solves = [r for r in rows if r["type"] == "solve"]
+    notes = [r for r in rows if r["type"] == "note"]
     try:
         all_dates = {date.fromisoformat(r["date"]) for r in rows if r["date"]}
     except ValueError:
@@ -453,6 +569,7 @@ def cmd_status(a):
               if r["next_due"] and date.fromisoformat(r["next_due"]) <= today())
     print(f"  current streak : {streak(all_dates)} day(s)")
     print(f"  total solved   : {len(solves)}")
+    print(f"  tutorial notes : {len(notes)}")
     print(f"  this week      : {by_tag['I']} I / {by_tag['H']} H / {by_tag['S']} S"
           f"   (target: 28 independent)")
     print(f"  revisions due  : {due}")
@@ -475,6 +592,16 @@ def build_parser():
     s.add_argument("--keep", action="store_true")
     s.add_argument("--no-push", action="store_true")
     s.set_defaults(func=cmd_save)
+
+    n = sub.add_parser("note", help="save tutorial / lecture notes (not a solve)")
+    n.add_argument("link", nargs="?", default="")
+    n.add_argument("--title")
+    n.add_argument("--topic")
+    n.add_argument("--time")
+    n.add_argument("--file")
+    n.add_argument("--keep", action="store_true")
+    n.add_argument("--no-push", action="store_true")
+    n.set_defaults(func=cmd_note)
 
     sub.add_parser("push", help="push queued commits").set_defaults(func=cmd_push)
 

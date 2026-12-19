@@ -25,16 +25,19 @@ Anything in `scratch/problem.md` is cleaned up and saved into the solution's
 `notes.md` under a **## Problem** heading.
 
 **Just watching a lecture / tutorial?** (e.g. learning the C++ STL) paste your
-notes into `scratch/note.md` and run `dsa note` instead. It saves them under
-`notes/<topic>/` and commits + pushes like a solve — but it's logged as a note,
-so it **never counts as a solved problem** (it still keeps your streak alive).
+notes into `scratch/note.md`, code along in `scratch/demo.cpp` as usual, and run
+`dsa note`. It saves both into `notes/<topic>/<slug>/` — your notes as `notes.md`
+and the code you wrote as `code.cpp` (plus `input.txt`/`output.txt` if non-empty)
+— then commits + pushes like a solve. But it's logged as a note, so it **never
+counts as a solved problem** (it still keeps your streak alive). If `demo.cpp` is
+still the bare template, no `code.cpp` is saved.
 
 ### Commands
 
 | Command | What it does |
 | ------- | ------------ |
 | `dsa save <link>` | save the current scratch solution (`--file x.cpp` for phone code, `--keep` to keep scratch, `--no-push` to stay local) |
-| `dsa note [link]` | save tutorial/lecture notes from `scratch/note.md` to `notes/<topic>/` (`--title`, `--topic`, `--time`) — not counted as a solve |
+| `dsa note [link]` | save lecture notes (`scratch/note.md`) + the code you wrote (`scratch/demo.cpp`) to `notes/<topic>/<slug>/` (`--title`, `--topic`, `--time`, `--keep`) — not counted as a solve |
 | `dsa push` | push commits queued while offline |
 | `dsa revise "<slug>" --tag I --time N` | log a re-solve and advance its revision date |
 | `dsa due` | problems due for spaced revision (+3 / +10 / +30 days) |
@@ -87,6 +90,6 @@ to push. To bind a key, add to your `keybindings.json`:
 ### Tutorial notes
 | Topic | Note | Date | Link |
 | ----- | ---- | ---- | ---- |
-| c-stl | [C++ STL for Beginners](notes/c-stl/c-stl-for-beginners.md) | 2026-12-19 | [source](https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-stl-for-beginners?source=strivers-a2z-dsa-sheet) |
+| c-stl | [C++ STL for Beginners](notes/c-stl/c-stl-for-beginners/notes.md) | 2026-12-19 | [source](https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-stl-for-beginners?source=strivers-a2z-dsa-sheet) |
 
 <!-- STATS:END -->
