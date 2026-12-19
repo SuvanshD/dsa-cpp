@@ -22,3 +22,4 @@ date,type,step,slug,title,difficulty,tag,minutes,link,next_due
 2026-12-18,solve,pattern,pattern-21,Pattern 21,E,I,3,https://takeuforward.org/practice/dsa/pattern-21,
 2026-12-18,solve,pattern,pattern-22,Pattern 22,E,I,5,https://takeuforward.org/practice/dsa/pattern-22,
 2026-12-19,note,c-stl,note-c-stl-c-stl-for-beginners,C++ STL for Beginners,,,180,https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-stl-for-beginners?source=strivers-a2z-dsa-sheet,
+2026-12-19,solve,basic-maths,count-digits-in-a-number,Count Digits In A Number,E,I,1,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-digits-in-a-number,
