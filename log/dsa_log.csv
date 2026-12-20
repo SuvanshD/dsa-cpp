@@ -27,3 +27,4 @@ date,type,step,slug,title,difficulty,tag,minutes,link,next_due
 2026-12-20,solve,basic-maths,reverse-digits-of-a-number,Reverse Digits Of A Number,E,I,5,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/reverse-digits-of-a-number,
 2026-12-20,solve,basic-maths,check-whether-a-number-is-a-palindrome,Check Whether A Number Is A Palindrome,E,I,3,https://takeuforward.org/blogs/data-structure-and-algorithm/strings/check-whether-a-number-is-a-palindrome,
 2026-12-20,solve,basic-maths,find-the-largest-digit-in-a-number,Find The Largest Digit In A Number,E,I,2,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/find-the-largest-digit-in-a-number,
+2026-12-20,solve,basic-maths,armstrong-number,Armstrong Number,E,I,3,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/armstrong-number,
