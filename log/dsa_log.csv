@@ -25,3 +25,4 @@ date,type,step,slug,title,difficulty,tag,minutes,link,next_due
 2026-12-19,solve,basic-maths,count-digits-in-a-number,Count Digits In A Number,E,I,1,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-digits-in-a-number,
 2026-12-20,solve,basic-maths,count-odd-digits-in-a-number,Count Odd Digits In A Number,E,I,1,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-odd-digits-in-a-number,
 2026-12-20,solve,basic-maths,reverse-digits-of-a-number,Reverse Digits Of A Number,E,I,5,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/reverse-digits-of-a-number,
+2026-12-20,solve,basic-maths,check-whether-a-number-is-a-palindrome,Check Whether A Number Is A Palindrome,E,I,3,https://takeuforward.org/blogs/data-structure-and-algorithm/strings/check-whether-a-number-is-a-palindrome,

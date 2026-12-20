@@ -59,7 +59,7 @@ to push. To bind a key, add to your `keybindings.json`:
 ## Progress
 
 <!-- STATS:START -->
-**Total solved:** 25  |  **Independent:** 25  **Hint:** 0  **Solution:** 0  |  **Notes:** 1  |  **Current streak:** 3 day(s)
+**Total solved:** 26  |  **Independent:** 26  **Hint:** 0  **Solution:** 0  |  **Notes:** 1  |  **Current streak:** 3 day(s)
 
 ### basic-maths
 | # | Problem | Difficulty | Tag | Date | Solution |
@@ -67,6 +67,7 @@ to push. To bind a key, add to your `keybindings.json`:
 | 1 | [Count Digits In A Number](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-digits-in-a-number) | E | I | 2026-12-19 | [cpp](problems/basic-maths/count-digits-in-a-number/solution.cpp) |
 | 2 | [Count Odd Digits In A Number](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-odd-digits-in-a-number) | E | I | 2026-12-20 | [cpp](problems/basic-maths/count-odd-digits-in-a-number/solution.cpp) |
 | 3 | [Reverse Digits Of A Number](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/reverse-digits-of-a-number) | E | I | 2026-12-20 | [cpp](problems/basic-maths/reverse-digits-of-a-number/solution.cpp) |
+| 4 | [Check Whether A Number Is A Palindrome](https://takeuforward.org/blogs/data-structure-and-algorithm/strings/check-whether-a-number-is-a-palindrome) | E | I | 2026-12-20 | [cpp](problems/basic-maths/check-whether-a-number-is-a-palindrome/solution.cpp) |
 
 ### pattern
 | # | Problem | Difficulty | Tag | Date | Solution |
