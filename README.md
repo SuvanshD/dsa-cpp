@@ -59,12 +59,13 @@ to push. To bind a key, add to your `keybindings.json`:
 ## Progress
 
 <!-- STATS:START -->
-**Total solved:** 23  |  **Independent:** 23  **Hint:** 0  **Solution:** 0  |  **Notes:** 1  |  **Current streak:** 2 day(s)
+**Total solved:** 24  |  **Independent:** 24  **Hint:** 0  **Solution:** 0  |  **Notes:** 1  |  **Current streak:** 3 day(s)
 
 ### basic-maths
 | # | Problem | Difficulty | Tag | Date | Solution |
 | - | ------- | ---------- | --- | ---- | -------- |
 | 1 | [Count Digits In A Number](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-digits-in-a-number) | E | I | 2026-12-19 | [cpp](problems/basic-maths/count-digits-in-a-number/solution.cpp) |
+| 2 | [Count Odd Digits In A Number](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-odd-digits-in-a-number) | E | I | 2026-12-20 | [cpp](problems/basic-maths/count-odd-digits-in-a-number/solution.cpp) |
 
 ### pattern
 | # | Problem | Difficulty | Tag | Date | Solution |
