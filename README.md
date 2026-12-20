@@ -59,7 +59,7 @@ to push. To bind a key, add to your `keybindings.json`:
 ## Progress
 
 <!-- STATS:START -->
-**Total solved:** 29  |  **Independent:** 29  **Hint:** 0  **Solution:** 0  |  **Notes:** 1  |  **Current streak:** 3 day(s)
+**Total solved:** 30  |  **Independent:** 30  **Hint:** 0  **Solution:** 0  |  **Notes:** 1  |  **Current streak:** 3 day(s)
 
 ### basic-maths
 | # | Problem | Difficulty | Tag | Date | Solution |
@@ -71,6 +71,7 @@ to push. To bind a key, add to your `keybindings.json`:
 | 5 | [Find The Largest Digit In A Number](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/find-the-largest-digit-in-a-number) | E | I | 2026-12-20 | [cpp](problems/basic-maths/find-the-largest-digit-in-a-number/solution.cpp) |
 | 6 | [Armstrong Number](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/armstrong-number) | E | I | 2026-12-20 | [cpp](problems/basic-maths/armstrong-number/solution.cpp) |
 | 7 | [Count Divisors](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-divisors) | E | I | 2026-12-20 | [cpp](problems/basic-maths/count-divisors/solution.cpp) |
+| 8 | [Check Whether A Number Is Prime](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/check-whether-a-number-is-prime) | E | I | 2026-12-20 | [cpp](problems/basic-maths/check-whether-a-number-is-prime/solution.cpp) |
 
 ### pattern
 | # | Problem | Difficulty | Tag | Date | Solution |
