@@ -59,7 +59,7 @@ to push. To bind a key, add to your `keybindings.json`:
 ## Progress
 
 <!-- STATS:START -->
-**Total solved:** 31  |  **Independent:** 31  **Hint:** 0  **Solution:** 0  |  **Notes:** 1  |  **Current streak:** 3 day(s)
+**Total solved:** 32  |  **Independent:** 32  **Hint:** 0  **Solution:** 0  |  **Notes:** 1  |  **Current streak:** 3 day(s)
 
 ### basic-maths
 | # | Problem | Difficulty | Tag | Date | Solution |
@@ -73,6 +73,7 @@ to push. To bind a key, add to your `keybindings.json`:
 | 7 | [Count Divisors](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/count-divisors) | E | I | 2026-12-20 | [cpp](problems/basic-maths/count-divisors/solution.cpp) |
 | 8 | [Check Whether A Number Is Prime](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/check-whether-a-number-is-prime) | E | I | 2026-12-20 | [cpp](problems/basic-maths/check-whether-a-number-is-prime/solution.cpp) |
 | 9 | [Factorial Of A Number](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/factorial-of-a-number) | E | I | 2026-12-20 | [cpp](problems/basic-maths/factorial-of-a-number/solution.cpp) |
+| 10 | [Perfect Number](https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/perfect-number) | E | I | 2026-12-20 | [cpp](problems/basic-maths/perfect-number/solution.cpp) |
 
 ### pattern
 | # | Problem | Difficulty | Tag | Date | Solution |
