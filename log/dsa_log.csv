@@ -32,3 +32,4 @@ date,type,step,slug,title,difficulty,tag,minutes,link,next_due
 2026-12-20,solve,basic-maths,check-whether-a-number-is-prime,Check Whether A Number Is Prime,E,I,5,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/check-whether-a-number-is-prime,
 2026-12-20,solve,basic-maths,factorial-of-a-number,Factorial Of A Number,E,I,9,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/factorial-of-a-number,
 2026-12-20,solve,basic-maths,perfect-number,Perfect Number,E,I,5,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/perfect-number,
+2026-12-20,solve,basic-maths,gcd-euclidean-algorithm,Gcd Euclidean Algorithm,E,H,14,https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/gcd-euclidean-algorithm,2026-12-23
